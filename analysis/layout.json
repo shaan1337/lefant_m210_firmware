@@ -1,0 +1,122 @@
+{
+  "source_file": "flashdump_2026-12-27_12-40-03.bin",
+  "flash_size": 2097152,
+  "flash_md5": "d880c3843affd204c142ba360d3ba259",
+  "chip": "Winner Micro W800 / W806 (C-SKY abiv2, XT804-class core)",
+  "flash_mapping": "flash offset X -> 0x08000000+X; app RAM image base 0x20000000",
+  "firmware": {
+    "product": "Lefant M210 (K2) robot vacuum",
+    "app_version": "6.2.2",
+    "compile": "Mar 29 2022 15:49:06",
+    "secboot_string": "SecbootYS V0.7",
+    "map_engine": "MAP_InitMap_V1.0",
+    "cloud_ota": "Tuya OTA adapt (tuya_os_adapt_ota_start_inform)"
+  },
+  "images": {
+    "boot": {
+      "header_offset": "0x2000",
+      "magic": "0xa0ffff9f",
+      "img_type": 0,
+      "zip_type": 0,
+      "run_addr": "0x8002400",
+      "run_len": "0x7c00",
+      "hdr_addr": "0x8002000",
+      "upgrade_addr": "0x8010000",
+      "payload_crc32": "0x33e8e017",
+      "upd_no": 0,
+      "version_field": "",
+      "next_boot": "0x80d0000",
+      "header_crc32": "0xcbd7f987",
+      "code_flash_range": [
+        "0x2400",
+        "0xa000"
+      ],
+      "code_md5": "b1073333a7c97fa3d7cf438fc220fc9a",
+      "payload_crc32_verified": true
+    },
+    "app": {
+      "header_offset": "0xd0000",
+      "magic": "0xa0ffff9f",
+      "img_type": 1,
+      "zip_type": 0,
+      "run_addr": "0x80d0400",
+      "run_len": "0x7e000",
+      "hdr_addr": "0x80d0000",
+      "upgrade_addr": "0x8010000",
+      "payload_crc32": "0xe3fa7333",
+      "upd_no": 0,
+      "version_field": "",
+      "next_boot": "0x0",
+      "header_crc32": "0xb4d9c550",
+      "code_flash_range": [
+        "0xd0400",
+        "0x14e400"
+      ],
+      "code_md5": "05e5336c2547e89991596a3afaf30a06",
+      "payload_crc32_verified": true
+    }
+  },
+  "extra_blobs": [
+    {
+      "offset": "0x1de000",
+      "size": 101,
+      "magic": "0x5a37"
+    },
+    {
+      "offset": "0x1df000",
+      "size": 101,
+      "magic": "0x5a38"
+    }
+  ],
+  "toolchain": {
+    "objdump": "csky-elfabiv2-objdump (from csky-elfabiv2-tools-x86_64-minilibc-20210423)",
+    "download": "https://github.com/crosstyan/Xuantie-800-gcc-elf-newlib-prebuilt/releases/download/v0.00/csky-elfabiv2-tools-x86_64-minilibc-20210423.tar.gz",
+    "usage": "objdump -D -b binary -m csky --adjust-vma=0x080d0400 app.bin"
+  },
+  "serial_protocol": {
+    "input_commands": [
+      "@T<0~13>#",
+      "@S<0~6>-<0~1000>#"
+    ],
+    "error_prompts": [
+      "PLS @T<0~13>#",
+      "PLS @S<0~6>#",
+      "Invalid 'T' cmd",
+      "Invalid 'S' cmd"
+    ],
+    "telemetry_examples": [
+      "@T01%d%d%d%d",
+      "@M210000",
+      "@O0:%d_%d_%d_%d_%d_%dW0:%d_%d_%d_%d",
+      "@DBOX:%d_%d",
+      "@IR:%d_%d_%d_%d_%d_%d",
+      "@KEY:%d",
+      "@WIFI:%d",
+      "@VER:%s",
+      "@RECEIVE_OK"
+    ],
+    "uart_set_run_strings": [
+      "SWEEP_AUTOMATIC",
+      "SWEEP_RANDOM",
+      "SWEEP_WALL",
+      "SWEEP_FIXED",
+      "SWEEP_RECHARGE",
+      "sleep",
+      "wifisleep",
+      "trun off"
+    ]
+  },
+  "runtime": {
+    "free_tasks": [
+      "vTaskStart",
+      "vTaskDormancy",
+      "vTaskMachCoordCalc",
+      "vTaskLedKeyAct",
+      "vTaskMachinCtrl",
+      "vTaskRoadFun"
+    ],
+    "ram": {
+      "D-SRAM": "0x20000000 + 288KB (image base 0x20000000..0x2003c000)"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+run_img_len old: 0x7E000
+run_img_len new: 0x7E028
+stub VA:          0x0814E400 (file offset in app: 0x7E000)
+stub size:        40 bytes
+call patch:       0x080D35BC  03e0e236 -> 03e022d7
+payload CRC old:  0xE3FA7333
+payload CRC new:  0x77F5853B
+header  CRC old:  0xB4D9C550
+header  CRC new:  0xB97E65DB
+app md5:          c969820ca2e7450df5bf0955563d6e28
+image md5:        9a3ee3d3b008f963ced1958a19ba2794
+flash md5:        8d34432e9a0962747fe954c15a52fc55
+diff bytes:       48  range 0xd000c..0x14e427
+outside app:      0

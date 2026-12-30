@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.bin
+*.elf
+*.disasm.txt
+work/
+flash_backups/
+firmware_dump/
+unpacked/
+*.log
+!tools/W800_Stub.bin

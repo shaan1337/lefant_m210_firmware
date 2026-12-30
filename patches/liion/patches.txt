@@ -1,0 +1,53 @@
+capacity: 2700 mAh USABLE (scale 1.5882 from the 1700 mAh table)
+OTA: disabled (--no-ota)
+capacity note: --capacity-mah is usable capacity at the chosen CV/cutoff;
+               4S1P series cells do not add mAh (4 x 3000 = 3000, not 12000)
+old payload CRC: 0xE3FA7333
+new payload CRC: 0xAD5B32E5
+old header  CRC: 0xB4D9C550
+new header  CRC: 0x715D96D3
+app md5:    569e3f5494c65282704f97963550accc
+image md5:  e0462132c4e725f6f28c37ae3196f291
+flash md5:  3c0bc9991786cff1aded0ad049db8e44
+
+VA         codeoff  old                          new                          meaning
+0x080F5C36 0x025836 cmplti r3, 1242              cmplti r3, 1606              low/force-charge threshold
+0x080F5EDC 0x025ADC cmplti r0, 1242              cmplti r0, 1606              low/force-charge threshold (state 15)
+0x080F6A2C 0x02662C cmplti r0, 1242              cmplti r0, 1606              low/force-charge threshold (state 7/15)
+0x080F6122 0x025D22 subi r3, r3, 1563            subi r3, r3, 1752            trickle band lower
+0x080F6170 0x025D70 cmplti r3, 1563              cmplti r3, 1752              trickle/CC split
+0x080F6128 0x025D28 cmphsi r3, 613               cmphsi r3, 709               trickle band upper
+0x080F6178 0x025D78 cmplti r3, 2088              cmplti r3, 2409              CV band lower
+0x080F6180 0x025D80 cmplti r3, 2108              cmplti r3, 2439              CV band upper
+0x080F61E4 0x025DE4 subi r3, r3, 2103            subi r3, r3, 2424            CC band lower / CV target
+0x080F61EA 0x025DEA cmphsi r3, 73                cmphsi r3, 37                CC band upper
+0x080F6718 0x026318 cmplti r3, 2103              cmplti r3, 2424              CV regulation target
+0x080F5B4A 0x02574A cmplti r3, 2168              cmplti r3, 2453              OV foldback
+0x080F5CB0 0x0258B0 cmplti r2, 2168              cmplti r2, 2453              OV foldback
+0x080F64AE 0x0260AE cmplti r2, 2168              cmplti r2, 2453              OV foldback
+0x080F5CBE 0x0258BE cmplti r2, 2176              cmplti r2, 2468              OV hard
+0x080F6842 0x026442 cmplti r0, 2176              cmplti r0, 2468              OV hard
+0x080F621E 0x025E1E cmplti r3, 2191              cmplti r3, 2468              high-voltage detect
+0x080F6B24 0x026724 cmplti r3, 2191              cmplti r3, 2468              high-voltage detect
+0x080F6674 0x026274 cmplti r3, 2205              cmplti r3, 2482              OV error
+0x080F6ED2 0x026AD2 cmplti r3, 2205              cmplti r3, 2482              OV error
+0x080F757E 0x02717E cmplti r3, 2308              cmplti r3, 2468              battery-task high-current OV backstop
+0x080F75B4 0x0271B4 cmplti r2, 2308              cmplti r2, 2468              battery-task high-current OV backstop
+0x080F77F8 0x0273F8 cmplti r2, 2308              cmplti r2, 2468              battery-task high-current OV backstop
+0x080F63CC 0x025FCC float 0x4508e637             2468.00                      state-2 high/near-full reference (was 15.0 V)
+0x080F67F8 0x0263F8 float 0x45036c5e             2424.00                      CV regulation target (was 14.40 V)
+0x080F6C00 0x026800 float 0x4509cfdc             2482.00                      high-voltage foldback reference (was 15.10 V)
+0x0814DE0C 0x07DA0C float 130.0                  206.5                        gauge capacity table (usable 2700 mAh)
+0x0814DE10 0x07DA10 float 160.0                  254.1                        gauge capacity table (usable 2700 mAh)
+0x0814DE14 0x07DA14 float 220.0                  349.4                        gauge capacity table (usable 2700 mAh)
+0x0814DE18 0x07DA18 float 390.0                  619.4                        gauge capacity table (usable 2700 mAh)
+0x0814DE1C 0x07DA1C float 450.0                  714.7                        gauge capacity table (usable 2700 mAh)
+0x0814DE20 0x07DA20 float 500.0                  794.1                        gauge capacity table (usable 2700 mAh)
+0x0814DE24 0x07DA24 float 700.0                  1111.8                       gauge capacity table (usable 2700 mAh)
+0x0814DE28 0x07DA28 float 900.0                  1429.4                       gauge capacity table (usable 2700 mAh)
+0x0814DE2C 0x07DA2C float 1100.0                 1747.1                       gauge capacity table (usable 2700 mAh)
+0x0814DE30 0x07DA30 float 1250.0                 1985.3                       gauge capacity table (usable 2700 mAh)
+0x0814DE34 0x07DA34 float 1400.0                 2223.5                       gauge capacity table (usable 2700 mAh)
+0x0814DE38 0x07DA38 float 1550.0                 2461.8                       gauge capacity table (usable 2700 mAh)
+0x0814DE3C 0x07DA3C float 1700.0                 2700.0                       gauge capacity table (usable 2700 mAh)
+0x08127398 0x056F98 bytes d114036d               bytes 01303c78               disable OTA start (--no-ota)
